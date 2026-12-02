@@ -14,11 +14,11 @@ app.use(cors({
   credentials: true
 }));
 
+app.use(securityMiddleware);
+
 app.all('/api/auth/*splat', toNodeHandler(auth));
 
 app.use(express.json());
-
-app.use(securityMiddleware);
 
 app.use("/api/subjects", subjectsRouter);
 
